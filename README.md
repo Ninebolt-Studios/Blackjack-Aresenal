@@ -4,6 +4,7 @@
 
 <p align="center"><b><a href="https://ninebolt-studios.github.io/Blackjack-Aresenal/">▶ PLAY NOW</a></b></p>
 
+- 📲 **App (iPhone/iPad):** https://ninebolt-studios.github.io/Blackjack-Aresenal/BlackjackArsenal.mobileconfig
 - 🌐 **Ninebolt Studios:** https://ninebolt-studios.github.io/Ninebolt-Studios-Website/
 
 ## Credits
