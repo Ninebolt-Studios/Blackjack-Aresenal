@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><script src="/Blackjack-Aresenal/nb-bridge.js"></script><script>(function(){var o=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k==='base44_access_token'){try{var t=this.getItem(k);t&&(document.cookie='base44_sign_out_token='+encodeURIComponent(t)+';path=/api/apps/auth/logout;max-age=60'+(location.protocol!=='https:'?';SameSite=Strict':window.top!==window.self?';SameSite=None;Secure;Partitioned':';SameSite=Strict;Secure'))}catch(e){}}return o.call(this,k)}})();</script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link data-precedence="default" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/><link data-precedence="default" href="/Blackjack-Aresenal/assets/index-CZBlPSPP.css" rel="stylesheet"/><title>Blackjack: Arsenal — Wager Weapons. Win Wars.</title><meta content="Blackjack: Arsenal is a colorful arcade blackjack game where you wager collectible toy weapons instead of chips. Beat the dealer, collect wild hardware, and climb from Common to Mythic." name="description"/><meta content="#333B47" name="theme-color"/><link href="/Blackjack-Aresenal/assets/index-BJ-cQeuC.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/createLucideIcon-DeLzqD3G.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/not-found-DIgawKw1.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/redirect-DmtLUW0N.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/link-D69u2kwY.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/invariant-DEEwAagU.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/useMatch-C6Bgye9X.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/preload-helper-Cl2t4Mlt.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/useRouter-DcLPLW9l.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/authReturnTo-C0YEO0G4.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/dist-fQS_WVho.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/utils-FREdMtAG.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/routes-DbyhZIEh.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/arrow-right-Bvpagzo4.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/crosshair-C50xgY0x.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/layers-CcJkCLe5.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/sparkles-Dtxfq3IW.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/swords-DFf1apx4.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/target-BYJdysZT.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/trending-up-CrghobuL.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/weapons-EsEuITZx.js" rel="modulepreload"/><link href="/Blackjack-Aresenal/assets/WeaponCard-P6tzuwiY.js" rel="modulepreload"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://media.base44.com/images/public/6af67c4974e46af7a6bb1200/dcb70d3be_logo.png/v1/fit/w_180,h_180/dcb70d3be_logo.png" rel="icon"/><script>
+(function () {
+  var CLOSED_KEY = 'b44_demo_banner_closed';
+  var token = null;
+  try {
+    // The first load still carries the token in the URL: the SDK stores it after this runs.
+    token = new URLSearchParams(location.search).get('access_token') || localStorage.getItem('base44_access_token');
+  } catch (e) {}
+  var claims = null;
+  try {
+    var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    claims = JSON.parse(atob(part + '==='.slice((part.length + 3) % 4)));
+  } catch (e) {}
+  if (!claims || claims.synthetic_origin !== 'demo' || !(claims.exp * 1000 > Date.now())) return;
+  try { if (sessionStorage.getItem(CLOSED_KEY)) return; } catch (e) {}
+
+  var show = function () {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.setAttribute('data-testid', 'b44-demo-banner');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:2147483647;'
+      + 'display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#18181b;color:#fafafa;'
+      + 'font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    var text = document.createElement('span');
+    text.style.flex = '1';
+    text.textContent = "This is a demo. File uploads, generating text or images, and payments work once you use the template.";
+    var cta = document.createElement('a');
+    cta.href = "https://app.base44.com/remix-app/6af67c4974e46af7a6bb1200";
+    cta.target = '_top';
+    cta.setAttribute('data-testid', 'b44-demo-banner-use-template');
+    cta.textContent = "Use template";
+    cta.style.cssText = 'flex:none;padding:6px 12px;border-radius:8px;background:#fafafa;color:#18181b;font-weight:600;text-decoration:none;white-space:nowrap';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '\u00d7';
+    close.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px';
+    var dismiss = function () {
+      bar.remove();
+      observer.disconnect();
+      window.removeEventListener('resize', place);
+      try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (e) {}
+    };
+    close.onclick = dismiss;
+    bar.appendChild(text);
+    bar.appendChild(cta);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    // The "Edit with Base44" badge sits in the same corner on narrow screens: stand above it while it shows.
+    var place = function () {
+      var badge = document.getElementById('base44-edit-badge');
+      var b = badge && badge.getBoundingClientRect();
+      var r = bar.getBoundingClientRect();
+      var overlaps = b && b.height && b.left < r.right && b.right > r.left;
+      bar.style.bottom = (overlaps ? Math.max(16, window.innerHeight - b.top + 8) : 16) + 'px';
+    };
+    place();
+    var observer = new MutationObserver(place);
+    observer.observe(document.body, { childList: true });
+    window.addEventListener('resize', place);
+    // On a phone it covers the app's own bottom controls (a nav bar, an add button): show it once, then step aside.
+    if (window.innerWidth <= 640) setTimeout(dismiss, 10000);
+  };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
+</script><script async="true" data-app-id="6af67c4974e46af7a6bb1200" data-platform-url="https://app.base44.com" src="/static/js/badge.js"></script><meta content="on" name="base44-analytics"/><script id="b44-consent-listener">(function () {
+  if (window.__b44Consent) return;
+  var state = {};
+  var listeners = [];
+  function notify(listener) {
+    try {
+      (state[listener.category] === "granted" ? listener.grant : listener.revoke)();
+    } catch (e) {}
+  }
+  function read(entry) {
+    if (!entry || entry[0] !== "consent" || entry[1] !== "update" || !entry[2]) return;
+    for (var category in entry[2]) {
+      state[category] = entry[2][category];
+      for (var i = 0; i < listeners.length; i++) {
+        if (listeners[i].category === category) notify(listeners[i]);
+      }
+    }
+  }
+  var dataLayer = (window.dataLayer = window.dataLayer || []);
+  // The banner may have restored the visitor's saved choice before this script ran.
+  for (var i = 0; i < dataLayer.length; i++) read(dataLayer[i]);
+  var push = dataLayer.push;
+  dataLayer.push = function () {
+    var result = push.apply(dataLayer, arguments);
+    for (var j = 0; j < arguments.length; j++) read(arguments[j]);
+    return result;
+  };
+  window.__b44Consent = {
+    on: function (category, grant, revoke) {
+      var listener = { category: category, grant: grant, revoke: revoke };
+      listeners.push(listener);
+      if (category in state) notify(listener);
+    },
+  };
+})();
+</script><meta content="on" data-source="default" name="base44-visitor-tracking"/><script id="b44-visitor-tracking">(function () {
+  try {
+    if (window.top !== window) return;
+    var CONSENT_CATEGORY = "analytics_storage";
+    var attributes = "; Path=/; Secure; SameSite=Lax";
+    var keep = "; Max-Age=2592000" + attributes;
+    // Read now: the app's router may drop ?ref= before the visitor consents.
+    var referrerId = new URLSearchParams(window.location.search).get("ref");
+    var referrerOrigin = document.referrer && new URL(document.referrer).origin;
+    function write() {
+      if (referrerId && /^[0-9a-f]{24}$/i.test(referrerId)) {
+        document.cookie = "base44_referrer_id=" + referrerId + keep;
+      }
+      // First touch: a return from a sign-in or checkout page must not replace who sent the visitor.
+      var hasOrigin = /(?:^|;\s*)base44_referrer_origin=/.test(document.cookie);
+      if (!hasOrigin && /^https?:\/\//.test(referrerOrigin) && referrerOrigin !== window.location.origin) {
+        document.cookie = "base44_referrer_origin=" + referrerOrigin + keep;
+      }
+    }
+    function clear() {
+      document.cookie = "base44_referrer_id=; Max-Age=0" + attributes;
+      document.cookie = "base44_referrer_origin=; Max-Age=0" + attributes;
+    }
+    var meta = document.querySelector('meta[name="base44-visitor-tracking"]');
+    var signal = navigator.globalPrivacyControl;
+    // Global Privacy Control opts the visitor out of tracking Base44 turned on by default.
+    var optOut = meta && meta.getAttribute("data-source") === "default" && signal;
+    if (meta && meta.getAttribute("data-privacy-signals") === "honor") {
+      optOut = signal || navigator.doNotTrack === "1";
+    }
+    if (optOut) {
+      clear();
+    } else if (meta && meta.content === "consent") {
+      window.__b44Consent.on(CONSENT_CATEGORY, write, clear);
+    } else {
+      write();
+    }
+  } catch (e) {}
+})();
+</script></head><body data-react-root="true"><!--$--><div class="min-h-screen bg-ink"><header class="sticky top-0 z-40 border-b-2 border-[#5A6573] bg-ink/85 backdrop-blur-xl"><div class="mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 py-3 md:px-8"><a class="flex items-center gap-3 active" href="/" data-status="active" aria-current="page"><span class="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-crimson/45 bg-gradient-to-br from-[#FFC93C] to-[#FF8A3C] shadow-pop"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crosshair h-5 w-5 text-white"><circle cx="12" cy="12" r="10"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="6" y2="2"></line><line x1="12" x2="12" y1="22" y2="18"></line></svg></span><span class="leading-none"><span class="block font-display text-lg font-extrabold text-white">Arsenal</span><span class="block font-body text-[11px] font-bold text-steel">Blackjack arcade</span></span></a><nav class="flex items-center gap-2"><a class="rounded-full px-4 py-2 font-body text-[13px] font-extrabold text-steel transition-colors hover:text-crimson-bright" href="/login">Sign in</a><a class="rounded-full border-2 border-crimson/40 bg-crimson px-4 py-2 font-body text-[13px] font-extrabold text-white shadow-pop transition-all hover:-translate-y-0.5 hover:bg-crimson-bright" href="/register">Create armory</a></nav></div></header><main><section aria-label="Blackjack Arsenal" class="relative overflow-hidden"><div class="pointer-events-none absolute inset-0 arsenal-glow"></div><div class="pointer-events-none absolute inset-0 bg-grid opacity-60"></div><div class="pointer-events-none absolute -left-16 top-24 h-40 w-40 rounded-full bg-sun/40 blur-3xl"></div><div class="pointer-events-none absolute -right-10 top-10 h-56 w-56 rounded-full bg-sky/30 blur-3xl"></div><div class="relative mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1fr_45%] lg:gap-14"><div class="flex flex-col gap-9"><div><p class="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-crimson/30 bg-crimson/10 px-4 py-1.5 font-body text-[12px] font-extrabold uppercase tracking-wide text-crimson-bright"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-3.5 w-3.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>Wager · Win · Collect</p><h1 class="font-display text-[clamp(3rem,8.4vw,6rem)] font-extrabold leading-[0.92] tracking-[-0.02em] text-white">Blackjack<br/><span class="relative inline-block"><span class="relative z-10 text-crimson-bright">Arsenal</span><span class="absolute inset-x-0 bottom-1 z-0 h-4 rounded-full bg-sun/70 sm:h-6"></span></span></h1></div><div class="flex flex-col gap-7"><p class="max-w-[42ch] font-body text-[15px] font-semibold leading-relaxed text-steel md:text-base">Classic blackjack with a wild twist. No chips on this table — you wager collectible toy weapons from your armory. Beat the dealer, win their hardware, and climb from Common scrap to Mythic treasures.</p><div class="flex flex-wrap items-center gap-3"><a class="group inline-flex items-center gap-3 rounded-full border-2 border-crimson-deep/25 bg-crimson px-7 py-4 font-body text-sm font-extrabold text-white shadow-pop transition-all duration-300 hover:-translate-y-0.5 hover:bg-crimson-bright" href="/menu">Enter the Table<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="inline-flex items-center gap-2 rounded-full px-5 py-4 font-body text-sm font-extrabold text-steel transition-colors hover:text-crimson-bright" href="/login">Sign in</a></div><div class="flex flex-wrap gap-3 border-t-2 border-[#5A6573] pt-6"><div class="flex items-center gap-3 rounded-2xl border-2 border-[#5A6573] bg-panel px-3.5 py-2.5 shadow-press"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal/15"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers h-4 w-4 text-teal"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></span><div><div class="font-display text-sm font-extrabold text-white">31 weapons</div><div class="font-body text-[11px] font-bold text-steel">Common → Mythic</div></div></div><div class="flex items-center gap-3 rounded-2xl border-2 border-[#5A6573] bg-panel px-3.5 py-2.5 shadow-press"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal/15"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-swords h-4 w-4 text-teal"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline><line x1="13" x2="19" y1="19" y2="13"></line><line x1="16" x2="20" y1="16" y2="20"></line><line x1="19" x2="21" y1="21" y2="19"></line><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline><line x1="5" x2="9" y1="14" y2="18"></line><line x1="7" x2="4" y1="17" y2="20"></line><line x1="3" x2="5" y1="19" y2="21"></line></svg></span><div><div class="font-display text-sm font-extrabold text-white">4 missions</div><div class="font-body text-[11px] font-bold text-steel">Bot campaigns</div></div></div><div class="flex items-center gap-3 rounded-2xl border-2 border-[#5A6573] bg-panel px-3.5 py-2.5 shadow-press"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal/15"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-4 w-4 text-teal"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span><div><div class="font-display text-sm font-extrabold text-white">6 tiers</div><div class="font-body text-[11px] font-bold text-steel">Rarity ladder</div></div></div></div></div></div><figure class="relative"><div class="absolute -inset-6 rounded-[36px] bg-sun/40 blur-3xl"></div><div class="relative overflow-hidden rounded-[28px] border-4 border-[#5A6573] bg-panel shadow-pop-lg"><span class="inline-block relative aspect-[4/5] w-full lg:aspect-[602/628]" data-base44-image="" data-base44-image-src="https://media.base44.com/images/public/6af67c4974e46af7a6bb1200/3c95b7b18_generated_image.png"><span class="block relative w-full h-full overflow-hidden"></span></span><div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3"><div class="rounded-2xl border-2 border-[#5A6573] bg-panel/95 px-3 py-2 shadow-press backdrop-blur-md"><div class="font-body text-[10px] font-extrabold uppercase tracking-wide text-steel">Top prize</div><div class="font-display text-sm font-extrabold text-rarity-mythic">Prototype Cannon</div></div><div class="rounded-2xl border-2 border-[#5A6573] bg-panel/95 px-3 py-2 text-right shadow-press backdrop-blur-md"><div class="font-body text-[10px] font-extrabold uppercase tracking-wide text-steel">Tier</div><div class="font-display text-sm font-extrabold text-white">VI · Mythic</div></div></div></div></figure></div></section><section class="border-y-2 border-[#5A6573] bg-panel/60"><div class="mx-auto grid w-full max-w-[1280px] gap-4 px-5 py-12 md:grid-cols-3 md:gap-6 md:px-8"><div class="pop-card p-6"><span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-crimson/10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet h-6 w-6" style="color:#FF8A3C"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span><h3 class="mb-2 font-display text-2xl font-extrabold text-white">Weapon wagers</h3><p class="font-body text-sm font-semibold leading-relaxed text-steel">Pick a weapon from your armory before the deal. Win the hand and the dealer&#x27;s stake is yours; lose and your hardware changes hands. No chips, no credits at risk on the felt.</p></div><div class="pop-card p-6"><span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal/10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target h-6 w-6" style="color:#17C3B2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><h3 class="mb-2 font-display text-2xl font-extrabold text-white">Mission campaigns</h3><p class="font-body text-sm font-semibold leading-relaxed text-steel">Grind bot eliminations, duel a single opponent, survive escalating waves, or take the elite challenge for guaranteed high-tier hardware.</p></div><div class="pop-card p-6"><span class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-grape/10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up h-6 w-6" style="color:#8B5CF6"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><h3 class="mb-2 font-display text-2xl font-extrabold text-white">Progression that sticks</h3><p class="font-body text-sm font-semibold leading-relaxed text-steel">XP, levels, daily challenges and achievement badges all persist to your account. Every hand updates your record on the table.</p></div></div></section><section class="relative mx-auto w-full max-w-[1280px] px-5 py-16 md:px-8 md:py-24"><div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p class="mb-2 font-body text-[12px] font-extrabold uppercase tracking-wide text-crimson-bright">The ladder</p><h2 class="font-display text-4xl font-extrabold leading-none text-white md:text-5xl">Six tiers of hardware</h2></div><p class="max-w-md font-body text-sm font-semibold leading-relaxed text-steel">Every weapon carries a value built from its tier, price, and caliber. Higher tiers stake more — and cost more when you lose the hand.</p></div><div class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scrollbar-none md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3 xl:grid-cols-6"><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#9CA3AF3d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #9CA3AF26 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #9CA3AF88, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#9CA3AF" fill="currentColor"><g opacity="0.28"><path d="M20 22h58a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H58l-5 14H37l4-14H20z"></path><rect x="81" y="24" width="26" height="6" rx="2"></rect><rect x="30" y="24" width="22" height="3" rx="1.5" opacity="0.5"></rect></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M20 22h58a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H58l-5 14H37l4-14H20z"></path><rect x="81" y="24" width="26" height="6" rx="2"></rect><rect x="30" y="24" width="22" height="3" rx="1.5" opacity="0.5"></rect></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Basic Pistol</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#9CA3AF;border-color:#9CA3AF66;background-color:#9CA3AF1a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#9CA3AF"></span>Common</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">9mm</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#9CA3AF">240</div></div></div></div></div><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#3DDC973d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #3DDC9726 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #3DDC9788, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#3DDC97" fill="currentColor"><g opacity="0.28"><path d="M14 20h64a4 4 0 0 1 4 4v8H82l-2 6H40l-4 12H24l2-12H14z"></path><rect x="86" y="23" width="30" height="5" rx="2"></rect><rect x="44" y="32" width="12" height="18" rx="2" opacity="0.85"></rect><rect x="10" y="22" width="8" height="7" rx="2" opacity="0.8"></rect></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M14 20h64a4 4 0 0 1 4 4v8H82l-2 6H40l-4 12H24l2-12H14z"></path><rect x="86" y="23" width="30" height="5" rx="2"></rect><rect x="44" y="32" width="12" height="18" rx="2" opacity="0.85"></rect><rect x="10" y="22" width="8" height="7" rx="2" opacity="0.8"></rect></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Compact SMG</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#3DDC97;border-color:#3DDC9766;background-color:#3DDC971a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#3DDC97"></span>Uncommon</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">.45 ACP</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#3DDC97">1,400</div></div></div></div></div><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#3B82F63d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #3B82F626 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #3B82F688, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#3B82F6" fill="currentColor"><g opacity="0.28"><path d="M8 26h18l6-6h62a4 4 0 0 1 4 4v10H84l-4 12H64l2-12H40l-6 12H18l4-12H8z"></path><rect x="98" y="27" width="34" height="5" rx="2"></rect><rect x="44" y="12" width="34" height="7" rx="2" opacity="0.9"></rect><rect x="50" y="34" width="12" height="18" rx="2" opacity="0.8"></rect></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M8 26h18l6-6h62a4 4 0 0 1 4 4v10H84l-4 12H64l2-12H40l-6 12H18l4-12H8z"></path><rect x="98" y="27" width="34" height="5" rx="2"></rect><rect x="44" y="12" width="34" height="7" rx="2" opacity="0.9"></rect><rect x="50" y="34" width="12" height="18" rx="2" opacity="0.8"></rect></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Tactical Rifle</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#3B82F6;border-color:#3B82F666;background-color:#3B82F61a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#3B82F6"></span>Rare</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">5.56</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#3B82F6">6,320</div></div></div></div></div><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#A855F73d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #A855F726 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #A855F788, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#A855F7" fill="currentColor"><g opacity="0.28"><path d="M4 28h22l8-6h58a4 4 0 0 1 4 4v8H84l-4 12H64l2-12H40l-6 12H18l4-12H4z"></path><rect x="96" y="27" width="42" height="4" rx="2"></rect><rect x="40" y="10" width="46" height="8" rx="3"></rect><rect x="58" y="18" width="4" height="6" opacity="0.8"></rect><path d="M84 34l10 20M96 34l-10 20" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7"></path><rect x="48" y="34" width="10" height="16" rx="2" opacity="0.8"></rect></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M4 28h22l8-6h58a4 4 0 0 1 4 4v8H84l-4 12H64l2-12H40l-6 12H18l4-12H4z"></path><rect x="96" y="27" width="42" height="4" rx="2"></rect><rect x="40" y="10" width="46" height="8" rx="3"></rect><rect x="58" y="18" width="4" height="6" opacity="0.8"></rect><path d="M84 34l10 20M96 34l-10 20" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7"></path><rect x="48" y="34" width="10" height="16" rx="2" opacity="0.8"></rect></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Heavy Sniper</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#A855F7;border-color:#A855F766;background-color:#A855F71a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#A855F7"></span>Epic</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">.338 Lapua</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#A855F7">28,080</div></div></div></div></div><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#F5A6233d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #F5A62326 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #F5A62388, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#F5A623" fill="currentColor"><g opacity="0.28"><path d="M8 26h18l6-6h62a4 4 0 0 1 4 4v10H84l-4 12H64l2-12H40l-6 12H18l4-12H8z"></path><rect x="98" y="27" width="34" height="5" rx="2"></rect><rect x="44" y="12" width="34" height="7" rx="2" opacity="0.9"></rect><rect x="50" y="34" width="12" height="18" rx="2" opacity="0.8"></rect></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M8 26h18l6-6h62a4 4 0 0 1 4 4v10H84l-4 12H64l2-12H40l-6 12H18l4-12H8z"></path><rect x="98" y="27" width="34" height="5" rx="2"></rect><rect x="44" y="12" width="34" height="7" rx="2" opacity="0.9"></rect><rect x="50" y="34" width="12" height="18" rx="2" opacity="0.8"></rect></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Experimental Rifle</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#F5A623;border-color:#F5A62366;background-color:#F5A6231a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#F5A623"></span>Legendary</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">6.8 Plasma</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#F5A623">98,600</div></div></div></div></div><div class="group pop-card relative flex w-full flex-col overflow-hidden text-left transition-all duration-300 min-w-[190px] snap-start" style="border-color:#FF3D713d"><div class="relative flex items-center justify-center overflow-hidden px-4" style="height:64px;background:radial-gradient(120% 130% at 50% 120%, #FF3D7126 0%, rgba(7,8,11,0) 68%)"><div class="absolute inset-x-0 top-0 h-px" style="background:linear-gradient(90deg, transparent, #FF3D7188, transparent)"></div><svg viewBox="0 0 140 62" class="h-9 w-full" role="img" aria-hidden="true" style="color:#FF3D71" fill="currentColor"><g opacity="0.28"><path d="M8 26h52a8 8 0 0 1 8 8v4H46l-4 12H26l3-12H8z"></path><rect x="66" y="20" width="16" height="16" rx="4"></rect><rect x="80" y="21" width="12" height="4" rx="2"></rect><rect x="80" y="27" width="12" height="4" rx="2"></rect><rect x="80" y="33" width="12" height="4" rx="2"></rect><circle cx="40" cy="46" r="9" opacity="0.6"></circle></g><g transform="translate(2 -3) scale(0.985)" opacity="0.95"><path d="M8 26h52a8 8 0 0 1 8 8v4H46l-4 12H26l3-12H8z"></path><rect x="66" y="20" width="16" height="16" rx="4"></rect><rect x="80" y="21" width="12" height="4" rx="2"></rect><rect x="80" y="27" width="12" height="4" rx="2"></rect><rect x="80" y="33" width="12" height="4" rx="2"></rect><circle cx="40" cy="46" r="9" opacity="0.6"></circle></g></svg></div><div class="flex flex-1 flex-col gap-2 border-t border-white/5 p-3"><div class="flex items-start justify-between gap-2"><h3 class="font-display text-lg font-semibold uppercase leading-none tracking-wide text-white">Prototype Cannon</h3></div><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-[2px] font-body text-[10px] font-extrabold uppercase tracking-wide" style="color:#FF3D71;border-color:#FF3D7166;background-color:#FF3D711a"><span class="h-1.5 w-1.5 rounded-full" style="background-color:#FF3D71"></span>Mythic</span><span class="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">30mm Rotary</span></div><div class="mt-auto flex items-end justify-between gap-2 pt-1"><div><div class="font-mono text-[9px] uppercase tracking-[0.2em] text-steel/70">Value</div><div class="font-mono text-sm font-bold" style="color:#FF3D71">343,470</div></div></div></div></div></div><div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#9CA3AF44;background:#9CA3AF0f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#9CA3AF">Tier <!-- -->1</div><div class="mt-1 font-display text-lg font-extrabold text-white">Common</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->1<!-- --> value</div></div><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#3DDC9744;background:#3DDC970f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#3DDC97">Tier <!-- -->2</div><div class="mt-1 font-display text-lg font-extrabold text-white">Uncommon</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->1.7<!-- --> value</div></div><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#3B82F644;background:#3B82F60f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#3B82F6">Tier <!-- -->3</div><div class="mt-1 font-display text-lg font-extrabold text-white">Rare</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->3<!-- --> value</div></div><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#A855F744;background:#A855F70f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#A855F7">Tier <!-- -->4</div><div class="mt-1 font-display text-lg font-extrabold text-white">Epic</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->5.2<!-- --> value</div></div><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#F5A62344;background:#F5A6230f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#F5A623">Tier <!-- -->5</div><div class="mt-1 font-display text-lg font-extrabold text-white">Legendary</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->8.5<!-- --> value</div></div><div class="rounded-2xl border-2 bg-white p-4 shadow-press" style="border-color:#FF3D7144;background:#FF3D710f"><div class="font-body text-[11px] font-extrabold uppercase tracking-wide" style="color:#FF3D71">Tier <!-- -->6</div><div class="mt-1 font-display text-lg font-extrabold text-white">Mythic</div><div class="mt-0.5 font-body text-[11px] font-bold text-steel">×<!-- -->14<!-- --> value</div></div></div></section><section class="relative overflow-hidden border-t-2 border-[#5A6573]"><div class="pointer-events-none absolute inset-0 arsenal-glow opacity-90"></div><div class="relative mx-auto flex w-full max-w-[1280px] flex-col items-start gap-8 px-5 py-16 md:flex-row md:items-center md:justify-between md:px-8 md:py-20"><div><h2 class="font-display text-4xl font-extrabold leading-[0.95] text-white md:text-5xl">The table is open</h2><p class="mt-3 max-w-lg font-body text-sm font-semibold leading-relaxed text-steel">Claim your starter armory and take a seat. Your first hand is against the house.</p></div><a class="group inline-flex items-center gap-3 rounded-full border-2 border-crimson-deep/25 bg-crimson px-8 py-4 font-body text-sm font-extrabold text-white shadow-pop transition-all hover:-translate-y-0.5 hover:bg-crimson-bright" href="/menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-4 w-4"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>Deploy to menu<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 transition-transform group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></section></main><footer class="border-t-2 border-[#5A6573] px-5 py-8 md:px-8"><div class="mx-auto flex w-full max-w-[1280px] flex-col gap-2 font-body text-[12px] font-semibold text-steel md:flex-row md:items-center md:justify-between"><span class="font-display text-sm font-extrabold">Blackjack: Arsenal</span><span>Fictional arcade combat against computer-controlled bots. Weapon values are in-game only and never represent real-world prices. No real-money purchases.</span></div></footer></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><script type="module">
+if (window.self === window.top) {
+  let lastPath = "";
+  // The visitor's analytics_storage choice from window.__b44Consent; null until one is known.
+  let consentGranted = null;
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  // Same rules as @base44/sdk analytics. Read on every send: the server sets the meta.
+  function analyticsMode() {
+    const meta = document.querySelector('meta[name="base44-analytics"]');
+    return meta ? meta.getAttribute("content") : null;
+  }
+  function deniedBefore() {
+    try {
+      return window.localStorage.getItem("base44_analytics_denied") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+  function mayTrack() {
+    const mode = analyticsMode();
+    if (mode === "off") return false;
+    if (mode === "consent") return consentGranted === true;
+    if (mode === "on") return consentGranted === null ? !deniedBefore() : consentGranted;
+    return true;
+  }
+  function trackPageView() {
+    if (!mayTrack()) return;
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "6af67c4974e46af7a6bb1200";
+    if (!appId) return;
+    fetch(`/api/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  // A module script runs after the head's classic scripts, so the listener exists by now.
+  // Without it, "consent" never sends and "on" relies on the saved Decline only.
+  try {
+    if (window.__b44Consent) {
+      window.__b44Consent.on(
+        "analytics_storage",
+        function () {
+          consentGranted = true;
+          trackPageView();
+        },
+        function () {
+          consentGranted = false;
+          // A later grant sends the page the visitor is on, even one they saw before.
+          lastPath = "";
+        }
+      );
+    }
+  } catch (e) {}
+  trackPageView();
+}
+</script><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/Blackjack-Aresenal/assets/index-BJ-cQeuC.js","/Blackjack-Aresenal/assets/createLucideIcon-DeLzqD3G.js","/Blackjack-Aresenal/assets/not-found-DIgawKw1.js","/Blackjack-Aresenal/assets/redirect-DmtLUW0N.js","/Blackjack-Aresenal/assets/link-D69u2kwY.js","/Blackjack-Aresenal/assets/invariant-DEEwAagU.js","/Blackjack-Aresenal/assets/useMatch-C6Bgye9X.js","/Blackjack-Aresenal/assets/preload-helper-Cl2t4Mlt.js","/Blackjack-Aresenal/assets/useRouter-DcLPLW9l.js","/Blackjack-Aresenal/assets/authReturnTo-C0YEO0G4.js","/Blackjack-Aresenal/assets/dist-fQS_WVho.js","/Blackjack-Aresenal/assets/utils-FREdMtAG.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/Blackjack-Aresenal/assets/index-BJ-cQeuC.js"}}]},"/":$R[8]={preloads:$R[9]=["/Blackjack-Aresenal/assets/routes-DbyhZIEh.js","/Blackjack-Aresenal/assets/arrow-right-Bvpagzo4.js","/Blackjack-Aresenal/assets/crosshair-C50xgY0x.js","/Blackjack-Aresenal/assets/layers-CcJkCLe5.js","/Blackjack-Aresenal/assets/sparkles-Dtxfq3IW.js","/Blackjack-Aresenal/assets/swords-DFf1apx4.js","/Blackjack-Aresenal/assets/target-BYJdysZT.js","/Blackjack-Aresenal/assets/trending-up-CrghobuL.js","/Blackjack-Aresenal/assets/weapons-EsEuITZx.js","/Blackjack-Aresenal/assets/WeaponCard-P6tzuwiY.js"]}}},matches:$R[10]=[$R[11]={i:"__root__ ",u:1797354891309,s:"success",ssr:!0},$R[12]={i:"  ",u:1797354891309,s:"success",ssr:!0}],dehydratedData:$R[13]={query:$R[14]={stream:$R[15]=($R[16]=(stream) => new ReadableStream({ start(controller) {
+	stream.on({
+		next(value) {
+			try {
+				controller.enqueue(value);
+			} catch (_error) {}
+		},
+		throw(value) {
+			controller.error(value);
+		},
+		return() {
+			try {
+				controller.close();
+			} catch (_error) {}
+		}
+	});
+} }))($R[17]=($R[18]=() => {
+	const buffer = [];
+	const listeners = [];
+	let alive = true;
+	let success = false;
+	let count = 0;
+	const internal = {
+		flush(value, mode, x) {
+			for (x = 0; x < count; x++) {
+				const listener = listeners[x];
+				if (listener) listener[mode](value);
+			}
+		},
+		up(listener, x, z, current) {
+			for (x = 0, z = buffer.length; x < z; x++) {
+				current = buffer[x];
+				if (!alive && x === z - 1) listener[success ? "return" : "throw"](current);
+				else listener.next(current);
+			}
+		},
+		on(listener, temp = 0) {
+			let subscribed = alive;
+			if (alive) {
+				for (temp = 0; temp < count; temp++) if (!listeners[temp]) break;
+				if (temp === count) count++;
+				listeners[temp] = listener;
+			}
+			internal.up(listener);
+			return () => {
+				if (alive && subscribed) {
+					subscribed = false;
+					listeners[temp] = void 0;
+					while (count > 0 && !listeners[count - 1]) count--;
+					listeners.length = count;
+				}
+			};
+		}
+	};
+	return {
+		__SEROVAL_STREAM__: true,
+		on(listener) {
+			return internal.on(listener);
+		},
+		next(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "next");
+			}
+		},
+		throw(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "throw");
+				alive = false;
+				success = false;
+				listeners.length = 0;
+			}
+		},
+		return(value) {
+			if (alive) {
+				buffer.push(value);
+				internal.flush(value, "return");
+				alive = false;
+				success = true;
+				listeners.length = 0;
+			}
+		}
+	};
+})())}}})($R["tsr"]);{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/Blackjack-Aresenal/assets/index-BJ-cQeuC.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script><script>($R=>$R[17].return(void 0))($R["tsr"]);$_TSR.e();document.currentScript.remove()</script></body></html>
