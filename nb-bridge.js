@@ -1,4 +1,4 @@
-/* Ninebolt bridge for Blackjack: Arsenal (made by Hunter Meilies, ported by Ninebolt Studios).
+/* Ninebolt bridge for Blackjack: Arsenal (made by Hunter Melies, ported by Ninebolt Studios).
    The game was built on Base44. This file answers the game's Base44 calls right here in the page,
    using Ninebolt accounts (Firebase), so the game runs on Ninebolt's own hosting without changing it.
    - sign in / register: Ninebolt accounts (the same login as every Ninebolt game)
@@ -289,7 +289,7 @@
   function credit() {
     if (document.getElementById('nbCredit')) return;
     var a = document.createElement('a'); a.id = 'nbCredit'; a.href = 'https://ninebolt-studios.github.io/Ninebolt-Studios-Website/'; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'Made by Hunter Meilies · Ported by Ninebolt Studios';
+    a.textContent = 'Made by Hunter Melies · Ported by Ninebolt Studios';
     a.style.cssText = 'position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483645;padding:4px 10px;border-radius:999px;background:rgba(10,12,18,.62);color:rgba(255,255,255,.78);font:600 11px/1.3 system-ui,sans-serif;text-decoration:none;letter-spacing:.02em;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:auto';
     document.body.appendChild(a);
   }

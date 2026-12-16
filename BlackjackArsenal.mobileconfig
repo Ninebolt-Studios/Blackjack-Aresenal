@@ -2726,7 +2726,7 @@ AABJRU5ErkJggg==
 </data>
       <key>IsRemovable</key><true/>
       <key>Label</key><string>Arsenal</string>
-      <key>PayloadDescription</key><string>Adds the Blackjack: Arsenal (made by Hunter Meilies) to your Home Screen. It always opens the newest version.</string>
+      <key>PayloadDescription</key><string>Adds the Blackjack: Arsenal (made by Hunter Melies) to your Home Screen. It always opens the newest version.</string>
       <key>PayloadDisplayName</key><string>Arsenal</string>
       <key>PayloadIdentifier</key><string>io.github.ninebolt-studios.blackjackarsenal.webclip</string>
       <key>PayloadType</key><string>com.apple.webClip.managed</string>
